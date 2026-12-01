@@ -1,6 +1,6 @@
 body{
   font-family: Arial;
-  background:#f4f6f9;
+  background:#f9f4f6;
   margin:0;
 }
 
@@ -32,14 +32,14 @@ textarea{
 }
 
 button{
-  background:#3498db;
+  background:#cc4371;
   color:white;
   border:none;
   cursor:pointer;
 }
 
 button:hover{
-  background:#2980b9;
+  background:#ac365d;
 }
 
 .card{
@@ -52,20 +52,20 @@ button:hover{
 }
 
 .verde{
-  background:#2ecc71;
+  background:#be993c;
   color:white;
   padding:5px 10px;
   border-radius:6px;
 }
 
 .amarelo{
-  background:#f1c40f;
+  background:#caa036;
   padding:5px 10px;
   border-radius:6px;
 }
 
 .vermelho{
-  background:#e74c3c;
+  background:#d1527c;
   color:white;
   padding:5px 10px;
   border-radius:6px;

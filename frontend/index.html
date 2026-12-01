@@ -1,33 +1,236 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Pro - Login</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+ 
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 30%),
+    radial-gradient(circle at 80% 80%, rgba(198, 161, 69, 0.15), transparent 35%),
+    linear-gradient(135deg, #371420 0%, #5e2538 50%, #29121a 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.login-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fefefc 100%);
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(198, 161, 69, 0.75);
+  box-shadow:
+    0 0 15px rgba(255,255,255,0.35),
+    0 0 30px rgba(198, 161, 69, 0.18),
+    0 20px 45px rgba(0,0,0,0.35);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-header h2 {
+  margin: 8px 0 4px;
+  color: #5e2538;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+.login-header p {
+  color: #965c6f;
+  font-size: 14px;
+  margin: 0;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5e2538;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cfbb8a;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #fefefc;
+  color: #371420;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ae934f;
+  box-shadow:
+    0 0 0 3px rgba(198, 161, 69, 0.16),
+    0 0 12px rgba(255,255,255,0.8);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #5e2538, #843851, #5e2538);
+  color: #fff;
+  border: 1px solid #c6a145;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+  box-shadow: 0 4px 14px rgba(94, 37, 56, 0.25);
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #843851, #9e506a, #843851);
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.65),
+    0 0 18px rgba(198, 161, 69, 0.4);
+  transform: translateY(-1px);
+}
+
+.error-msg {
+  display: none;
+  padding: 10px;
+  margin-bottom: 16px;
+  background: #f9e7ed;
+  border: 1px solid #e089a6;
+  color: #a82d56;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.quick-links {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e0d5b9;
+  text-align: center;
+  font-size: 13px;
+}
+
+.quick-links a {
+  color: #91793a;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 6px;
+  transition: color 0.2s;
+}
+
+.quick-links a:hover {
+  color: #5e2538;
+  text-decoration: underline;
+}
+
+</style>
 </head>
 <body>
-<div class="container">
-  <h2>🏥 Sistema Hospitalar</h2>
-  <input id="usuario" placeholder="Usuário">
-  <input id="senha" type="password" placeholder="Senha">
-  <button onclick="login()">Entrar</button>
+<div class="login-card">
+  <div class="login-header">
+    <div style="font-size: 40px;">🏥</div>
+    <h2>Hospital Pro</h2>
+    <p>Acesse com suas credenciais do setor</p>
+  </div>
+
+  <div id="msgErro" class="error-msg"></div>
+
+  <form onsubmit="login(event)">
+    <div class="form-group">
+      <label for="usuario">Usuário / Login</label>
+      <input id="usuario" placeholder="Ex: admin, medico, triagem..." required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" placeholder="Sua senha de acesso" required>
+    </div>
+
+    <button type="submit" class="btn-submit" id="btnEntrar">Entrar no Sistema</button>
+  </form>
+
+  <div class="quick-links">
+    <span style="color:#bb919f; display:block; margin-bottom: 6px;">Acesso Rápido de Gestão:</span>
+    <a href="tv.html" target="_blank">Painel TV</a>
+  </div>
 </div>
 
 <script>
-function login() {
+function login(e) {
+  if (e) e.preventDefault();
+  const erroDiv = document.getElementById("msgErro");
+  const btn = document.getElementById("btnEntrar");
+  erroDiv.style.display = "none";
+  btn.disabled = true;
+  btn.innerText = "Verificando...";
+
   fetch("/login", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
-      usuario: usuario.value,
-      senha: senha.value
+      usuario: document.getElementById("usuario").value.trim(),
+      senha: document.getElementById("senha").value
     })
   })
-  .then(r => r.json())
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok || data.erro) {
+      throw new Error(data.erro || "Credenciais inválidas");
+    }
+    return data;
+  })
   .then(data => {
-    if(data.tipo === "triagem") location.href = "triagem.html";
-    if(data.tipo === "medico") location.href = "medico.html";
-    if(data.tipo === "atendimento") location.href = "atendimento.html";
+    // Salva sessão local para identificação
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+
+    const rotas = {
+      admin: "admin.html",
+      atendimento: "atendimento.html",
+      triagem: "triagem.html",
+      medico: "medico.html",
+      medicacoes: "medicacoes.html",
+      almoxarifado: "almoxarifado.html",
+      tv: "tv.html"
+    };
+
+    if (rotas[data.tipo]) {
+      location.href = rotas[data.tipo];
+    } else {
+      location.href = data.tipo + ".html";
+    }
+  })
+  .catch(err => {
+    erroDiv.innerText = err.message || "Usuário ou senha inválidos!";
+    erroDiv.style.display = "block";
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.innerText = "Entrar no Sistema";
   });
 }
+
+// Atalho secreto: Ctrl + Alt + A redireciona para admin2.html
+window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin2.html";
+  }
+});
 </script>
 </body>
 </html>
